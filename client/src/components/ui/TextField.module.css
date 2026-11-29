@@ -35,3 +35,13 @@
   font-size: 0.8125rem;
   color: var(--color-danger);
 }
+
+.textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.hint {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}

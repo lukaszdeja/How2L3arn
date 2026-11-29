@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import styles from "./TextField.module.css";
 
-//typ props dla TextField - czyli input z dodatkową etykietą i błędami
+//typ props dla TextField - czyli input z dodatkową etykietą i błędami (& przeciecie dziala tylko dla type a dla interface nie)
 type TextFieldProps = ComponentProps<"input"> & {
     id: string,
     label: string,
