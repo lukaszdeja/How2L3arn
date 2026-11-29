@@ -7,7 +7,7 @@ type ButtonProps = ComponentProps<"button"> & {
     fullWidth? : boolean
 };
 
-//rozpakowujemy propsy do zmiennych, po = to wartosci domyslne
+//komponent przycisku - rozpakowujemy propsy do zmiennych, po = to wartosci domyslne
 export function Button({variant = "primary", fullWidth = false, className, type = "button", ...rest} : ButtonProps) {
     //budujemy liste klas, operator && - jesli po lewej prawda zwraca prawa, a jesli nie to lewa, usuwamy puste wartosci fullWidth - filter
     const classes = [styles.button, styles[variant], fullWidth && styles.fullWidth, className]
