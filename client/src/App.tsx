@@ -5,6 +5,7 @@ import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { TempHomePage } from "./pages/TempHomePage";
 import { HomeRedirect } from "./pages/HomeRedirect";
+import { AppLayout } from "./components/layout/AppLayout";
 
 //główny komponent całej aplikacji
 //określa trasowanie ścieżek - renderuje odpowiednie komponenty reactowe
@@ -18,14 +19,18 @@ export default function App() {
                 <Route path="/" element={<HomeRedirect />}/>
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
-                <Route element={<RequireAuth roles={["uczeń"]} />}>
-                    <Route path="/uczen" element={<TempHomePage title="Panel ucznia" />} />
-                </Route>
-                <Route element={<RequireAuth roles={["korepetytor"]} />}>
-                    <Route path="/korepetytor" element={<TempHomePage title="Panel korepetytora" />} />
-                </Route>
-                <Route element={<RequireAuth roles={["administrator"]} />}>
-                    <Route path="/administrator" element={<TempHomePage title="Panel administratora" />} />
+                <Route element={<RequireAuth />}>
+                    <Route element={<AppLayout />}>
+                        <Route element={<RequireAuth roles={["uczeń"]} />}>
+                            <Route path="/uczen" element={<TempHomePage title="Panel ucznia" />} />
+                        </Route>
+                        <Route element={<RequireAuth roles={["korepetytor"]} />}>
+                            <Route path="/korepetytor" element={<TempHomePage title="Panel korepetytora" />} />
+                        </Route>
+                        <Route element={<RequireAuth roles={["administrator"]} />}>
+                            <Route path="/admin" element={<TempHomePage title="Panel administratora" />} />
+                        </Route>
+                    </Route>
                 </Route>
                 <Route path="*" element={<HomeRedirect />} />
             </Routes>

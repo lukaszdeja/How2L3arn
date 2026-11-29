@@ -4,6 +4,12 @@ import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../api/client";
 import type { RegisterData } from "../api/auth";
 import { homePath } from "../routes/homePath";
+import { AuthLayout } from "../components/layout/AuthLayout";
+import { TextField } from "../components/ui/TextField";
+import { Button } from "../components/ui/Button";
+import { Alert } from "../components/ui/Alert";
+import form from "../styles/form.module.css";
+import { RoleChoice } from "../components/ui/RoleChoice";
 
 //komponent strony rejestracji
 export function RegisterPage() {
@@ -12,7 +18,7 @@ export function RegisterPage() {
     const navigate = useNavigate();
 
     //cały formularz jako stan aplikacji - typu RegisterData
-    const [form, setForm] = useState<RegisterData>({
+    const [data, setData] = useState<RegisterData>({
         email: "",
         password: "",
         name: "",
@@ -33,7 +39,7 @@ export function RegisterPage() {
     //typach z RegisterData - dzięki temu nie da się administratora wpisac, bez tego by przepuscil zwykly string
     function update<T extends keyof RegisterData>(key: T, value: RegisterData[T]) {
         //aktualizujemy stan formularza, pozostałe pola bez zmian, tylko to które w danym wywołaniu się zmienilo sie zmienia
-        setForm((old) => ({...old, [key] : value}));
+        setData((old) => ({...old, [key] : value}));
     }
 
     async function handleRegister(e: FormEvent<HTMLFormElement>) {
@@ -44,7 +50,7 @@ export function RegisterPage() {
         setFieldErrors({});
         try {
             //próba rejestracji 
-            const user = await register(form);
+            const user = await register(data);
             //przekierowanie na stronę domową
             navigate(homePath[user.role], { replace: true });
         } catch (err) {
@@ -59,48 +65,28 @@ export function RegisterPage() {
             setSubmit(false);
         }
     }
-    //funkcja która rzutuje błędy z errorFields na paragrafy z komunikatami
-    const errorInfo = (field: keyof RegisterData) => {
-        return fieldErrors[field]?.map((m) => <p key={m} className="f-error">{m}</p>)
-    }
 
     //zawartość strony rejestracji
     return (
-        <main>
-            <h1>Zarejestruj się</h1>
-            <form onSubmit={handleRegister}>
-                <fieldset>
-                    <legend>Rejestruję się jako:</legend>
-                    <label htmlFor="uczen">Uczeń</label>
-                    <input type="radio" id="uczen" name="role" checked={form.role === "uczeń"}
-                    onChange={() => update("role", "uczeń")} />
-                    <label htmlFor="korepetytor">Korepetytor</label>
-                    <input type="radio" id="korepetytor" name="role" checked={form.role === "korepetytor"}
-                    onChange={() => update("role", "korepetytor")} />
-                </fieldset>
-                <label htmlFor="name">Imię: </label>
-                <input type="text" placeholder="Imię..." id="name" autoComplete="given-name" required value={form.name}
-                onChange={(e) => update("name", e.target.value)} />
-                {errorInfo("name")}
-                <label htmlFor="surname">Nazwisko:</label>
-                <input type="text" placeholder="Nazwisko..." id="surname" autoComplete="family-name"
-                required value={form.surname} onChange={(e) => update("surname", e.target.value)} />
-                {errorInfo("surname")}
-                <label htmlFor="email">Adres email:</label>
-                <input type="email" id="email" placeholder="Adres email..." autoComplete="email" required
-                value={form.email} onChange={(e) => update("email", e.target.value)} />
-                {errorInfo("email")}
-                <label htmlFor="password">Hasło:</label>
-                <input type="password" id="password" placeholder="Hasło..." autoComplete="new-password"
-                required value={form.password} onChange={(e) => update("password", e.target.value)} />
-                {errorInfo("password")}
-
-                {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={submit}>
-                    {submit ? "Rejestrowanie..." : "Utwórz konto"}
-                </button>
+        <AuthLayout title="Zarejestruj się" subtitle="Utwórz konto jako uczeń lub korepetytor"
+        footer={<>Masz już konto? <Link to="/login">Zaloguj się</Link></>}>
+            <form className={form.form} onSubmit={handleRegister}>
+                <RoleChoice value={data.role} onChange={(role) => update("role", role)} />
+                <div className={form.row}>
+                    <TextField id="name" label="Imię" autoComplete="given-name" required value={data.name}
+                    onChange={(e) => update("name", e.target.value)} errors={fieldErrors.name} />
+                    <TextField id="surname" label="Nazwisko" autoComplete="family-name" required
+                    value={data.surname} onChange={(e) => update("surname", e.target.value)} errors={fieldErrors.surname} />
+                </div>
+                <TextField id="email" label="Email" type="email" autoComplete="email" required
+                value={data.email} onChange={(e) => update("email", e.target.value)} errors={fieldErrors.email} />
+                <TextField id="password" label="Hasło" type="password" autoComplete="new-password" required
+                value={data.password} onChange={(e) => update("password", e.target.value)} errors={fieldErrors.password} />
+                {error && <Alert>{error}</Alert>}
+                <Button type="submit" fullWidth disabled={submit}>
+                {submit ? "Tworzenie konta…" : "Załóż konto"}
+                </Button>
             </form>
-            <p> Masz już konto? <Link to="/login">Zaloguj się</Link></p>
-        </main>
+        </AuthLayout>
     );
 }

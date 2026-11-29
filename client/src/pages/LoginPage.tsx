@@ -3,6 +3,11 @@ import { Link, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../api/client";
 import { homePath } from "../routes/homePath";
+import { AuthLayout } from "../components/layout/AuthLayout";
+import { TextField } from "../components/ui/TextField";
+import { Button } from "../components/ui/Button";
+import { Alert } from "../components/ui/Alert";
+import form from "../styles/form.module.css";
 
 //komponent strony logowania
 export function LoginPage() {
@@ -35,23 +40,20 @@ export function LoginPage() {
             setSubmit(false);
         }
     }
-    //kod html komponentu
+    //kod jsx komponentu - html i komponenty
     return (
-        <main>
-            <h1>Zaloguj się do serwisu</h1>
-            <form onSubmit={handleLogin}>
-                <label htmlFor="email">E-mail</label>
-                <input type="email" id="emial" placeholder="Adres email..." autoComplete="email" 
+        <AuthLayout title="Zaloguj się" subtitle="Witaj! Podaj dane logowania"
+        footer={<>Nie masz konta? <Link to="/register">Zarejestruj się</Link></>}>
+            <form className={form.form} onSubmit={handleLogin}>
+                <TextField id="email" label="Email" type="email" autoComplete="email"
                 required value={email} onChange={(e) => setEmail(e.target.value)}/>
-                <label htmlFor="password">Hasło</label>
-                <input type="password" id="password" autoComplete="current-password" placeholder="Hasło..."
+                <TextField id="password" label="Hasło" type="password" autoComplete="current-password"
                 required value={password} onChange={(e) => setPassword(e.target.value)}/>
-                {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={submit}>
-                {submit ? "Logowanie..." : "Zaloguj się"}
-                </button>
+                { error && <Alert>{error}</Alert>}
+                <Button type="submit" fullWidth disabled={submit}>
+                    {submit ? "Logowanie..." : "Zaloguj się"}
+                </Button>
             </form>
-            <p> Nie masz konta? <Link to="/register"> Zarejestruj się</Link> </p>
-        </main>
+        </AuthLayout>
     );
 } 

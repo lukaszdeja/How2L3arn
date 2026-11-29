@@ -11,7 +11,7 @@ interface AuthLayoutProps {
     children: ReactNode;
 };
 
-export function AuthLayoutProps({title, subtitle, footer, children}: AuthLayoutProps) {
+export function AuthLayout({title, subtitle, footer, children}: AuthLayoutProps) {
     return (
         <main className={styles.page}>
             <p className={styles.brand}>How2<span>L3arn</span></p>
