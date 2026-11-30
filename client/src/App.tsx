@@ -6,6 +6,7 @@ import { RegisterPage } from "./pages/RegisterPage";
 import { TempHomePage } from "./pages/TempHomePage";
 import { HomeRedirect } from "./pages/HomeRedirect";
 import { AppLayout } from "./components/layout/AppLayout";
+import { TutorProfilePage } from "./pages/tutor/TutorProfilePage";
 
 //główny komponent całej aplikacji
 //określa trasowanie ścieżek - renderuje odpowiednie komponenty reactowe
@@ -26,6 +27,7 @@ export default function App() {
                         </Route>
                         <Route element={<RequireAuth roles={["korepetytor"]} />}>
                             <Route path="/korepetytor" element={<TempHomePage title="Panel korepetytora" />} />
+                            <Route path="/korepetytor/profil" element={<TutorProfilePage />} />
                         </Route>
                         <Route element={<RequireAuth roles={["administrator"]} />}>
                             <Route path="/admin" element={<TempHomePage title="Panel administratora" />} />
