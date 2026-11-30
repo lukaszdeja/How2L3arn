@@ -24,7 +24,7 @@ export const tutorsApi = {
             params.set("maxPrice", String(filters.maxPrice));
         }
         const query = params.toString();
-        return request<TutorSimple>(query ? `/tutors${query}` : "/tutors");
+        return request<TutorSimple[]>(query ? `/tutors?${query}` : "/tutors");
     },
     getMyProfile: () => request<TutorSimple>("/tutors/me"),
     updateMyProfile: (data: TutorData) => request<TutorSimple>(
