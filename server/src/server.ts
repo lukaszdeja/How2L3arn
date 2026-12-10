@@ -9,14 +9,17 @@ import { app } from "./app.js";
 //na podobnej zasadzie importujemy funkcję łączącą z bazą
 import { connectDB } from "./config/database.js";
 
-//import funkcji ustawiajacej index unique w bazie danych
+//import funkcji ustawiajacej index unique w kolekcji uzytkownikow
 import { ensureUniqueEmail } from "./models/user.js";
+//import funkcji ustawiającej index w kolekcji terminow
+import { slotIndex } from "./models/slots.js";
 
 //łączymy się z bazą danych (! - not null assertion)
 await connectDB(env.MONGODB_URI!);
 
-//ustawiamy index unique jesli potrzeba
+//ustawiamy indeksy w kolekcjach
 await ensureUniqueEmail();
+await slotIndex();
 
 //uruchamiamy aplikację na ustawionym porcie
 app.listen(env.PORT, () => console.log(`Serwer: http://localhost:${env.PORT}`));

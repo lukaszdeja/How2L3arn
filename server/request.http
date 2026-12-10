@@ -123,3 +123,80 @@ POST {{base}}/auth/logout
 
 ###
 GET {{base}}/tutors
+
+
+
+
+### --- TERMINY ---
+
+### S1. Logowanie jako korepetytor
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "korepetytor@test.pl", "password": "Haslo123!" }
+
+### S2. Dodanie terminu → 201 (skopiuj "id" z odpowiedzi do S9)
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2027-01-12T16:00:00.000Z", "end": "2027-01-12T17:00:00.000Z" }
+
+### S3. Termin "styk w styk" → 201
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2027-01-12T17:00:00.000Z", "end": "2027-01-12T18:30:00.000Z" }
+
+### S4. Nachodzący termin → 409
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2027-01-12T16:30:00.000Z", "end": "2027-01-12T17:30:00.000Z" }
+
+### S5. Za krótki (15 min) → 400, błąd przy "end"
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2027-01-13T16:00:00.000Z", "end": "2027-01-13T16:15:00.000Z" }
+
+### S6. W przeszłości → 400, błąd przy "start"
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2025-01-13T16:00:00.000Z", "end": "2025-01-13T17:00:00.000Z" }
+
+### S7. Zły format daty → 400 (a nie 500!)
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "jutro", "end": "2027-01-13T17:00:00.000Z" }
+
+### S8. Moje terminy → 200, dwa terminy posortowane od najwcześniejszego
+GET {{base}}/slots/me
+
+### S9. Usunięcie terminu → 204 (wklej id z S2)
+DELETE {{base}}/slots/WKLEJ_ID_Z_S2
+
+### S10. Ponowne usunięcie tego samego → 404
+DELETE {{base}}/slots/WKLEJ_ID_Z_S2
+
+### S11. Nieprawidłowe id → 400
+DELETE {{base}}/slots/abc
+
+### S12. Publiczne wolne terminy korepetytora → 200 (wklej id korepetytora, np. z GET /tutors)
+GET {{base}}/tutors/WKLEJ_ID_KOREPETYTORA/slots
+
+### S13. Logowanie jako uczeń
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "uczen@test.pl", "password": "Haslo123!" }
+
+### S14. Uczeń próbuje dodać termin → 403
+POST {{base}}/slots
+Content-Type: application/json
+
+{ "start": "2027-01-14T16:00:00.000Z", "end": "2027-01-14T17:00:00.000Z" }
+
+### S15. Uczeń może oglądać wolne terminy → 200 (endpoint publiczny)
+GET {{base}}/tutors/WKLEJ_ID_KOREPETYTORA/slots
