@@ -102,7 +102,7 @@ export function TutorSlotsPage() {
                 <form className={styles.addForm} onSubmit={addSlot} noValidate>
                     <TextField id="slot-date" label="Data" type="date" value={date} 
                     min={toInputTypeDate(new Date())} onChange={(e) => setDate(e.target.value)} />
-                    <TextField id="slot-time" label="Godzina rozpoczęcia" type="time" value={date} 
+                    <TextField id="slot-time" label="Godzina rozpoczęcia" type="time" value={time} 
                     step={900} onChange={(e) => setTime(e.target.value)} />  
                     <Select id="slot-duration" label="Czas trwania zajęć" value={duration}
                     onChange={(e) => setDuration(Number(e.target.value))}>
@@ -145,7 +145,7 @@ export function TutorSlotsPage() {
                                         <span className={styles.time}>
                                             {formatTime(new Date(slot.start))} – {formatTime(new Date(slot.end))}
                                         </span>
-                                        <span className={`${styles.badge} ${slot.isBooked ? styles.booked : styles.free}`}>
+                                        <span className={`${styles.status} ${slot.isBooked ? styles.booked : styles.free}`}>
                                             {slot.isBooked ? "Zarezerwowany" : "Wolny"}
                                         </span>
                                         {!slot.isBooked && (

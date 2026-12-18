@@ -2,8 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-nav-bg);
+  color: var(--color-on-nav);
+  box-shadow: var(--shadow-md);
 }
 
 .headerInner {
@@ -19,7 +20,7 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--color-text);
+  color: var(--color-on-nav);
 }
 
 .brand:hover {
@@ -27,7 +28,7 @@
 }
 
 .brand span {
-  color: var(--color-primary);
+  color: var(--color-nav-accent);
 }
 
 .nav {
@@ -39,18 +40,20 @@
 .navLink {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
+  color: var(--color-on-nav-muted);
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .navLink:hover {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-nav-hover);
+  color: var(--color-on-nav);
   text-decoration: none;
 }
 
-.active {
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+.active,
+.active:hover {
+  background: var(--color-nav-active);
+  color: var(--color-on-nav);
 }
 
 .user {
@@ -68,7 +71,7 @@
 }
 
 .role {
-  color: var(--color-text-muted);
+  color: var(--color-on-nav-muted);
   font-size: 0.8125rem;
 }
 
@@ -91,4 +94,20 @@
   .userName {
     display: none;
   }
+}
+
+.main > * {
+  margin-inline: auto;
+}
+
+.logout {
+  background: transparent;
+  color: var(--color-on-nav);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.logout:hover:not(:disabled) {
+  background: var(--color-nav-hover);
+  border-color: rgb(255 255 255 / 0.5);
+  color: var(--color-on-nav);
 }

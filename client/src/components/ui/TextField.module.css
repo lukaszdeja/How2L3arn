@@ -13,7 +13,7 @@
 .input {
   width: 100%;
   padding: var(--space-2) var(--space-3);
-  min-height: 2.5rem;
+  height: 2.5rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
@@ -37,6 +37,7 @@
 }
 
 .textarea {
+  height: auto;
   min-height: 8rem;
   resize: vertical;
 }

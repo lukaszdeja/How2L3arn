@@ -10,7 +10,9 @@ const navByRole: Record<Role, { to: string, label: string}[]> = {
     "uczeń": [{ to: "/uczen", label: "Mój panel" },
       { to: "/uczen/korepetytorzy", label: "Znajdź korepetytora" },
     ],
-    korepetytor: [{ to: "/korepetytor", label: "Mój panel" },
+    korepetytor: [
+      { to: "/korepetytor", label: "Mój panel" },
+      { to: "/korepetytor/terminy", label: "Moje terminy"},
       { to: "/korepetytor/profil", label: "Mój profil" },
     ],
     administrator: [{ to: "/admin", label: "Panel administratora" }],
@@ -29,7 +31,7 @@ export function AppLayout() {
         navigate("/login", { replace: true });
     }
       return (
-    <>
+      <>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link to={homePath[user.role]} className={styles.brand}>How2<span>L3arn</span></Link>
@@ -47,13 +49,13 @@ export function AppLayout() {
               <span>{user.name} {user.surname}</span>
               <span className={styles.role}>{user.role}</span>
             </p>
-            <Button variant="secondary" onClick={handleLogout}>Wyloguj</Button>
+            <Button variant="secondary" className={styles.logout} onClick={handleLogout}>Wyloguj</Button>
           </div>
         </div>
       </header>
       <main className={styles.main}>
         <Outlet />
       </main>
-    </>
+      </>
   );
 }
