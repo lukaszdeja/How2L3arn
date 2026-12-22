@@ -183,8 +183,7 @@ DELETE {{base}}/slots/WKLEJ_ID_Z_S2
 ### S11. Nieprawidłowe id → 400
 DELETE {{base}}/slots/abc
 
-### S12. Publiczne wolne terminy korepetytora → 200 (wklej id korepetytora, np. z GET /tutors)
-GET {{base}}/tutors/WKLEJ_ID_KOREPETYTORA/slots
+
 
 ### S13. Logowanie jako uczeń
 POST {{base}}/auth/login
@@ -198,5 +197,96 @@ Content-Type: application/json
 
 { "start": "2027-01-14T16:00:00.000Z", "end": "2027-01-14T17:00:00.000Z" }
 
-### S15. Uczeń może oglądać wolne terminy → 200 (endpoint publiczny)
-GET {{base}}/tutors/WKLEJ_ID_KOREPETYTORA/slots
+
+
+### --- REZERWACJE ---
+
+### B1. Logowanie jako uczeń
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "uczen@test.pl", "password": "Haslo123!" }
+
+### B2. Rezerwacja terminu → 201, status "oczekująca" (skopiuj "id" rezerwacji)
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "6b1a8e001109582f3f88982f", "subject": "język angielski", "note": "Przygotowanie do kolokwium z całek" }
+
+### B3. Ten sam termin drugi raz → 409 "Ten termin został już zarezerwowany"
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "6b1a8e001109582f3f88982f", "subject": "matematyka" }
+
+### B4. Przedmiot, którego korepetytor nie uczy → 400
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "6b1a8e071109582f3f889830", "subject": "historia" }
+
+### B5. Zły format id → 400
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "aaaaaaaaaaaa", "subject": "matematyka" }
+
+### B6. Moje rezerwacje → 200, z imieniem i nazwiskiem korepetytora
+GET {{base}}/bookings
+
+### B7. Uczeń próbuje potwierdzić → 403
+PATCH {{base}}/bookings/6b2a9ccc8a1a5cfa90a9e451
+Content-Type: application/json
+
+{ "status": "potwierdzona" }
+
+### B8. Logowanie jako korepetytor
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "korepetytor@test.pl", "password": "Haslo123!" }
+
+### B9. Rezerwacje u mnie → 200, z imieniem i nazwiskiem ucznia
+GET {{base}}/bookings
+
+### B10. Korepetytor próbuje zarezerwować → 403
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "WKLEJ_ID_TERMINU_2", "subject": "matematyka" }
+
+### B11. Potwierdzenie → 200, status "potwierdzona"
+PATCH {{base}}/bookings/6b2a9ccc8a1a5cfa90a9e451
+Content-Type: application/json
+
+{ "status": "potwierdzona" }
+
+### B12. Odrzucenie już potwierdzonej → 409 "Nie można zmienić statusu z „potwierdzona” na „odrzucona”"
+PATCH {{base}}/bookings/6b2a9ccc8a1a5cfa90a9e451
+Content-Type: application/json
+
+{ "status": "odrzucona" }
+
+### B13. Status początkowy jako cel → 400
+PATCH {{base}}/bookings/6b2a9ccc8a1a5cfa90a9e451
+Content-Type: application/json
+
+{ "status": "oczekująca" }
+
+### B14. Logowanie jako uczeń i anulowanie → 200, status "anulowana"
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "uczen@test.pl", "password": "Haslo123!" }
+
+###
+PATCH {{base}}/bookings/6b2a9ccc8a1a5cfa90a9e451
+Content-Type: application/json
+
+{ "status": "anulowana" }
+
+### B15. Termin znowu wolny → ponowna rezerwacja tego samego terminu → 201
+POST {{base}}/bookings
+Content-Type: application/json
+
+{ "slotId": "6b1a8e001109582f3f88982f", "subject": "matematyka" }

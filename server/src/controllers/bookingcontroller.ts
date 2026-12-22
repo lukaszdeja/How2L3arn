@@ -1,6 +1,6 @@
 //kontroler tworzenia i zmian rezerwacji
 import type { Request, Response } from "express";
-import { ObjectId, MongoServerError, Filter } from "mongodb";
+import { ObjectId, MongoServerError, type Filter } from "mongodb";
 import { z } from "zod";
 import { slotCollection } from "../models/slots.js";
 import { userCollection } from "../models/user.js";
@@ -22,7 +22,7 @@ export async function createBooking(req: Request, res: Response) {
     const now = new Date();
 
     //sprawdzamy czy termin jest mozliwy, dostepny oraz czy korepetytor uczy tego przedmiotu
-    const slot = await slotCollection().findOne({ _id: ObjectId });
+    const slot = await slotCollection().findOne({ _id: slotObjectId });
     if (!slot || slot.start <= now) {
         return res.status(404).json({ error: "Termin upłynął lub nie istnieje" });
     }
@@ -101,6 +101,63 @@ export async function getBookings(req: Request, res: Response) {
     res.json(bookings.map(getBookingSimple));
 }
 
+//funkcja aktualizujaca rezerwacje (jej status) (PATCH)
+export async function updateBooking(req: Request, res: Response) {
+    const bookingId = req.params.id;
+    if (typeof bookingId !== "string" || !/^[a-f\d]{24}$/i.test(bookingId)) {
+        return res.status(400).json({ error: "Nieprawidłowe id rezerwacji" });
+    }
+    const bookingParsed = updateBookingPattern.safeParse(req.body);
+    if (!bookingParsed.success) {
+        return res.status(400).json({ error: "Nieprawidłowy status rezerwacji", 
+            details: z.flattenError(bookingParsed.error).fieldErrors 
+        });
+    }
+    const { status } = bookingParsed.data;
+    const { id, role } = req.user!;
+    //sprawdzamy czy ta rola moze ustawic ten status
+    if (!canRoleSetStatus(role, status)) {
+        return res.status(403).json({ error: "Nie masz uprawnień żeby ustawiać ten status" });
+    }
+
+    //zasada - jakie rezerwacje mozna zmieniac wedlug roli (uczen i korepetytor swoje, admin wszystkie)
+    const owner: Filter<Booking> = role === "uczeń" ? { studentId: new ObjectId(id)} :
+        role === "korepetytor" ? { tutorId: new ObjectId(id) } : {};
+    
+    //aktualizujemy swoja rezerwacje (tylko jesli sie jeszcze nie zaczely zajecia i mamy do tego uprawnienia)    
+    const updated = await bookingCollection().findOneAndUpdate(
+        { 
+            _id: new ObjectId(bookingId), ...owner, 
+            status: { $in: statusesBeforeNew(status) },
+            start: { $gt: new Date( )}
+        },
+        {
+            $set: { status, updateDate: new Date() }
+        },
+        { returnDocument: "after" }
+    );
+
+    //odpowiednie komunikaty gdy sie nie udalo
+    if (!updated) {
+        const exists = await bookingCollection().findOne({ _id: new ObjectId(bookingId), ...owner });
+        if (!exists) {
+            return res.status(404).json({ error: "Nie znaleziono rezerwacji" });
+        }
+        if (exists.start <= new Date()) {
+            return res.status(409).json({ error: "Nie można edytować rezerwacji której termin już się zaczął" });
+        }
+        return res.status(409).json({ error: `Nie można zmienić statusu ${exists.status} na ${status}`});
+    }
+
+    //jeżeli nowy status to odrzucona albo anulowana to zwlaniamy też slot
+    if (releasesSlot(status)) {
+        await slotCollection().updateOne({ _id: updated.slotId }, { $set: {
+            isBooked: false
+        }});
+    }
+    const [result] = await findBookingsWithPeople({ _id: updated._id });
+    res.json(getBookingSimple(result));
+}
 
 //pomocnicza funkcja zwracajaca rezerwacje z dodanymi imionami i nazwiskami
 //robimy potok agregacji dokumentow mongo

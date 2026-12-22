@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { authRouter } from "./routes/authroutes.js";
 import { tutorRouter } from "./routes/tutorroutes.js";
 import { slotRouter } from "./routes/slotroutes.js";
+import { bookingRouter } from "./routes/bookingroutes.js";
 
 //aplikację exportujemy żeby plik server mógł ją uruchomić
 export const app = express();
@@ -25,6 +26,7 @@ app.get("/api/test", (req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/tutors", tutorRouter);
 app.use("/api/slots", slotRouter)
+app.use("/api/bookings", bookingRouter);
 
 //blokujemy /api
 app.use("/api", (_req, res) => {

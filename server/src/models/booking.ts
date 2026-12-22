@@ -50,8 +50,8 @@ export interface PersonSimple {
 
 //interfejs rozszerzający rezerwację - dodatkowo imie i nazwisko ucznia i korepetytora
 export interface BookingExtended extends Booking {
-    studentData: PersonSimple;
-    tutorData: PersonSimple; 
+    tutor: PersonSimple;
+    student: PersonSimple; 
 }
 
 //funkcja zwracająca niewrazliwe i potrzebne dane rezerwacji
@@ -67,7 +67,7 @@ export function getBookingSimple(booking: BookingExtended) {
         status: booking.status,
         start: booking.start.toISOString(),
         end: booking.end.toISOString(),
-        tutor: person(booking.tutorData),
-        student: person(booking.studentData)
+        tutor: person(booking.tutor),
+        student: person(booking.student)
     }
 }

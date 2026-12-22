@@ -13,6 +13,8 @@ import { connectDB } from "./config/database.js";
 import { ensureUniqueEmail } from "./models/user.js";
 //import funkcji ustawiającej index w kolekcji terminow
 import { slotIndex } from "./models/slots.js";
+//import funkcji ustawiajacej indeksy w kolekcji rezerwacji
+import { bookingIndexes } from "./models/booking.js";
 
 //łączymy się z bazą danych (! - not null assertion)
 await connectDB(env.MONGODB_URI!);
@@ -20,6 +22,7 @@ await connectDB(env.MONGODB_URI!);
 //ustawiamy indeksy w kolekcjach
 await ensureUniqueEmail();
 await slotIndex();
+await bookingIndexes();
 
 //uruchamiamy aplikację na ustawionym porcie
 app.listen(env.PORT, () => console.log(`Serwer: http://localhost:${env.PORT}`));
