@@ -2,12 +2,18 @@
 
 //wbudowany obiekt ładnie formatujący daty w języku polskim
 const dayFormat = new Intl.DateTimeFormat("pl-PL", { weekday: "long", day: "numeric", month: "long"});
+//dzien - wersja krotka
+const dayShortFormat = new Intl.DateTimeFormat("pl-PL", { weekday: "short", day: "numeric", month: "short" });
 //analogicznie godziny
 const timeFormat = new Intl.DateTimeFormat("pl-PL", { hour: "2-digit", minute: "2-digit"});
 
 //funkcja formatująca datę
 export function formatDate(date: Date) {
     return dayFormat.format(date);
+}
+
+export function formatDateShort(date: Date) {
+    return dayShortFormat.format(date);
 }
 
 //funkcja formatująca czas
