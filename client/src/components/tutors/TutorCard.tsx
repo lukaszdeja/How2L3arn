@@ -1,5 +1,6 @@
 import type { TutorSimple, TutorData } from "../../types/tutor";
 import styles from "./TutorCard.module.css";
+import { Link } from "react-router";
 
 //komponent kartka pojedynczego instruktora
 export function TutorCard({ tutor, tutorData} : { tutor: TutorSimple, tutorData: TutorData}) {
@@ -22,6 +23,7 @@ export function TutorCard({ tutor, tutorData} : { tutor: TutorSimple, tutorData:
                 ))}
             </ul>
             {tutorData.description && <p className={styles.description}>{tutorData.description}</p>}
+            <Link to={`/uczen/korepetytorzy/${tutor.id}`} className={styles.link}>Zobacz terminy</Link>
         </article>
     );
 }

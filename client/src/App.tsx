@@ -9,6 +9,8 @@ import { AppLayout } from "./components/layout/AppLayout";
 import { TutorProfilePage } from "./pages/tutor/TutorProfilePage";
 import { TutorCatalogPage } from "./pages/student/TutorCatalogPage";
 import { TutorSlotsPage } from "./pages/tutor/TutorSlotsPage";
+import { TutorDetailsPage } from "./pages/student/TutorDetailsPage";
+import { BookingPage } from "./pages/BookingPage";
 
 //główny komponent całej aplikacji
 //określa trasowanie ścieżek - renderuje odpowiednie komponenty reactowe
@@ -27,11 +29,14 @@ export default function App() {
                         <Route element={<RequireAuth roles={["uczeń"]} />}>
                             <Route path="/uczen" element={<TempHomePage title="Panel ucznia" />} />
                             <Route path="/uczen/korepetytorzy" element={<TutorCatalogPage />} />
+                            <Route path="/uczen/korepetytorzy/:id" element={<TutorDetailsPage />} />
+                            <Route path="/uczen/rezerwacje" element={<BookingPage />} />
                         </Route>
                         <Route element={<RequireAuth roles={["korepetytor"]} />}>
                             <Route path="/korepetytor" element={<TempHomePage title="Panel korepetytora" />} />
                             <Route path="/korepetytor/profil" element={<TutorProfilePage />} />
                             <Route path="/korepetytor/terminy" element={<TutorSlotsPage />} />
+                            <Route path="/korepetytor/rezerwacje" element={<BookingPage />} />
                         </Route>
                         <Route element={<RequireAuth roles={["administrator"]} />}>
                             <Route path="/admin" element={<TempHomePage title="Panel administratora" />} />
