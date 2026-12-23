@@ -1,6 +1,7 @@
 //ten plik odpowiada za kominikacje z backendem dla api korepetytorów - przy użyciu generycznej metody request
 import { request } from "./client";
 import type { Level, Subject, TutorData, TutorSimple } from "../types/tutor";
+import type { Slot } from "../types/slot";
 
 //interface filtrow wyszukwiania korepetytorow
 export interface TutorFilters {
@@ -30,5 +31,7 @@ export const tutorsApi = {
     updateMyProfile: (data: TutorData) => request<TutorSimple>(
         "/tutors/me", 
         { method: "PUT", body: JSON.stringify(data)}
-    )
+    ),
+    getTutor: (id: string) => request<TutorSimple>(`/tutors/${id}`),
+    getTutorSlots: (id: string) => request<Slot[]>(`/tutors/${id}/slots`)
 };
