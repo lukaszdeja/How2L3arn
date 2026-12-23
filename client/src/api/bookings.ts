@@ -11,7 +11,7 @@ export interface NewBooking {
 
 //obiekt z funkcjami obsługującymi api rezerwowania terminów
 export const bookingApi = {
-    getBookings: () => request<Booking>("/bookings"),
+    getBookings: () => request<Booking[]>("/bookings"),
     createBooking: (bookingData: NewBooking) => request<Booking>("/bookings", {
         method: "POST", body: JSON.stringify(bookingData)
     }),
