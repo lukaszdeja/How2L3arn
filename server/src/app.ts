@@ -7,6 +7,7 @@ import { authRouter } from "./routes/authroutes.js";
 import { tutorRouter } from "./routes/tutorroutes.js";
 import { slotRouter } from "./routes/slotroutes.js";
 import { bookingRouter } from "./routes/bookingroutes.js";
+import { assignmentRouter } from "./routes/assignmentroutes.js";
 
 //aplikację exportujemy żeby plik server mógł ją uruchomić
 export const app = express();
@@ -27,6 +28,7 @@ app.use("/api/auth", authRouter);
 app.use("/api/tutors", tutorRouter);
 app.use("/api/slots", slotRouter)
 app.use("/api/bookings", bookingRouter);
+app.use("/api/assignments", assignmentRouter);
 
 //blokujemy /api
 app.use("/api", (_req, res) => {
