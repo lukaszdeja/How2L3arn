@@ -7,6 +7,8 @@ export interface SubmittedFile {
     fileId: ObjectId;
     name: string;
     size: number;
+    //MIME - naglowek content-type, mowi przegladarce jak interpretowac bajty pliku
+    //np text/plain, application/json itd
     mimeType: string;
 }
 
