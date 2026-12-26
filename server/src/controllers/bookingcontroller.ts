@@ -7,7 +7,7 @@ import { userCollection } from "../models/user.js";
 import { bookingCollection, getBookingSimple, activeStatuses, type Booking, type BookingExtended } from "../models/booking.js";
 import { createBookingPattern, updateBookingPattern } from "../validation/bookingPattern.js";
 import { canRoleSetStatus, statusesBeforeNew, releasesSlot } from "../rules/bookingRules.js";
-
+import { peopleLookup } from "../utils/lookup.js";
 
 export async function createBooking(req: Request, res: Response) {
     const bookingParsed = createBookingPattern.safeParse(req.body);
@@ -163,27 +163,8 @@ export async function updateBooking(req: Request, res: Response) {
 //robimy potok agregacji dokumentow mongo
 function findBookingsWithPeople(filter: Filter<Booking>) {
     return bookingCollection().aggregate<BookingExtended>([
-        { $match: filter }, { $sort: { start: 1 } },
-        {
-            $lookup: {
-                from: "users",
-                localField: "tutorId",
-                foreignField: "_id",
-                pipeline: [{ $project: { name: 1, surname: 1 } }],
-                as: "tutor"
-            }
-        },
-        {
-            //lookup - laczenie kolekcji
-            $lookup: {
-                from: "users",
-                localField: "studentId",
-                foreignField: "_id",
-                pipeline: [{ $project: { name: 1, surname: 1 } }],
-                as: "student"
-            }
-        },
-        //zamiana tablic na obiekty
-        { $unwind: "$tutor" }, { $unwind: "$student" }
+        { $match: filter },
+        { $sort: { start: 1} },
+        ...peopleLookup()
     ]).toArray();
 }
