@@ -27,6 +27,12 @@ export function toInputTypeDate(date: Date) {
     return `${date.getFullYear()}-${numberTwoDigit(date.getMonth() + 1)}-${numberTwoDigit(date.getDate())}`;
 }
 
+//funkcja zwracajaca date sformatowana w stylu pola input type datetime
+export function toInputTypeDatetime(date: Date) {
+    const twoDigits = (n: number) => String(n).padStart(2, "0"); 
+    return `${toInputTypeDate(date)}T${twoDigits(date.getHours())}:${twoDigits(date.getMinutes())}`;
+}   
+
 //funkcja grupująca terminy po dniach, generyczna bo przyda się też do rezerwacji później
 //generyczna - moze byc dla kazdego typu ktory ma pole start string
 export function groupByDay<T extends {start: string }>(slots: T[]) {

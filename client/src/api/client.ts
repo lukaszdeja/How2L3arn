@@ -16,11 +16,14 @@ export class ApiError extends Error {
 //zwraca obietnice dla odpowiedniego T
 //options - opcje dla funkcji fetch - domyślnie RequestInit dla fetch, czyli metoda GET
 export async function request<T>(path: string, options: RequestInit = {}) : Promise<T> {
+    //sprawdzamy czy FormData (czy przesylamy plik) - wowczas naglowek tworzy sobie przegladarka a nie my
+    //jesli nie jest to sami tworzymy naglowek (application/json)
+    const headers = options.body instanceof FormData ? options.headers : { "Content-Type" : "application/json", ...options.headers}
     const response = await fetch(`/api${path}`, {
         //spread operator - rozpakowuje obiekt typu RequestInit - opcje requesta, metodę
         ...options,
-        //w nagłówku domyślnie JSON chyba że w wywołaniu ktoś da coś innego, to wtedy z option
-        headers: { "Content-Type" : "application/json", ...options.headers},
+        //naglowki requesta
+        headers
     });
 
     if (response.status === 204) {
