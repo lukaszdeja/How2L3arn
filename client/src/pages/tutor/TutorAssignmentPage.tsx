@@ -107,13 +107,13 @@ export function TutorAssignmentPage() {
         );
     }
     //pomocnicza funkcja renderujaca listy zadan (do oceny i nieocenione)
-    function renderAssignmentList(items: Assignment[], textEmpty: string) {
-        if (items.length === 0) {
+    function renderAssignmentList(assignments: Assignment[], textEmpty: string) {
+        if (assignments.length === 0) {
             return <p className={styles.empty}>{textEmpty}</p>;
         }
         return (
             <ul className={styles.list}>
-                {items.map((a) => <li key={a.id}>{renderAssignment(a)}</li>)}
+                {assignments.map((a) => <li key={a.id}>{renderAssignment(a)}</li>)}
             </ul>
         );
     }

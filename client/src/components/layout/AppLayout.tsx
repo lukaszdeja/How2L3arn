@@ -9,13 +9,15 @@ import styles from "./AppLayout.module.css";
 const navByRole: Record<Role, { to: string, label: string}[]> = {
     "uczeń": [{ to: "/uczen", label: "Mój panel" },
       { to: "/uczen/korepetytorzy", label: "Znajdź korepetytora" },
-      { to: "/uczen/rezerwacje", label: "Moje rezerwacje" }
+      { to: "/uczen/rezerwacje", label: "Moje rezerwacje" },
+      { to: "/uczen/zadania", label: "Moje zadania" }
     ],
     korepetytor: [
       { to: "/korepetytor", label: "Mój panel" },
       { to: "/korepetytor/terminy", label: "Moje terminy"},
       { to: "/korepetytor/profil", label: "Mój profil" },
-      { to: "/korepetytor/rezerwacje", label: "Rezerwacje" }
+      { to: "/korepetytor/rezerwacje", label: "Rezerwacje" },
+      { to: "/korepetytor/zadania", label: "Zadania" }
     ],
     administrator: [{ to: "/admin", label: "Panel administratora" }],
 };
